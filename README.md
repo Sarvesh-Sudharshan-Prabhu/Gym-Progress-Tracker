@@ -44,6 +44,8 @@ Enter number of sets: 3
 Enter number of reps: 10
 ```
 
+Select option 4 to view personal records.
+
 Personal records output:
 
 ```text
@@ -60,9 +62,9 @@ Personal Record: 50.0 lbs
 - [x] Add input validation
 - [x] Add and merge personal records feature
 - [x] Create system diagram
-- [ ] Record demo video
+- [x] Record demo video
 - [ ] Future improvement: progress graphs
 
 ## Demo
 
-[Video Walkthrough](VIDEO_LINK)
+[Video Walkthrough](https://drive.google.com/file/d/1XYh9oJuexGTpZyNu6dQazlh1HYcnX7W0/view?usp=sharing)
