@@ -37,10 +37,11 @@ No additional libraries are required.
 Input:
 
 ```text
-Exercise: Bench Press
-Weight: 50
-Sets: 3
-Reps: 10
+Enter your choice: 1
+Enter exercise name: Bench Press
+Enter weight in lbs: 50
+Enter number of sets: 3
+Enter number of reps: 10
 ```
 
 Personal records output:
@@ -50,12 +51,6 @@ Exercise: Bench Press
 Personal Record: 50.0 lbs
 ```
 
-## Testing
-
-```bash
-python -m unittest test_main -v
-```
-
 ## Roadmap
 
 - [x] Create interactive menu
@@ -63,9 +58,8 @@ python -m unittest test_main -v
 - [x] Save workouts to CSV
 - [x] Display workout history
 - [x] Add input validation
-- [x] Add MVP tests
-- [ ] Add and merge personal records feature
-- [ ] Create system diagram
+- [x] Add and merge personal records feature
+- [x] Create system diagram
 - [ ] Record demo video
 - [ ] Future improvement: progress graphs
 
