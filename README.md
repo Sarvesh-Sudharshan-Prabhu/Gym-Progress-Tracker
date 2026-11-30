@@ -1,26 +1,28 @@
 # Gym Progress Tracker
 
-A Python command-line program for recording workouts and viewing workout history.
+A Python program that allows users to log workouts and track their progress.
 
 ## The Problem
 
-It can be difficult to remember the weight, sets, and reps from previous gym sessions. This project stores workout information in one place so users can keep track of their training over time.
+It can be difficult to remember previous workouts. This program helps users keep track of their exercises, weights, sets, reps, and personal records.
 
 ## How It Works
 
-The main menu allows users to add workouts, view workout history, or exit. Each workout is stored as a dictionary and saved to a local CSV file with the current date. The history option reads that file and displays previous workouts. Input validation prevents invalid workout information from being saved.
+The program collects workout information from the user and saves it to a CSV file. Users can view previous workouts and their highest recorded weight for each exercise.
+
+![System Diagram](architecture.png)
 
 ## Tech Stack
 
 - Python 3
-- Standard libraries: csv, os, math, datetime
-- Data storage: workouts.csv
-- Testing: unittest
-- Development tools: VS Code, Git and GitHub
+- csv, os, math, datetime
+- CSV file storage
+- VS Code
+- Git and GitHub
 
-## Installation and Usage
+## Setup
 
-Install Python 3 and Git if they are not already installed. Open a terminal and run:
+Install Python 3 and Git.
 
 ```bash
 git clone https://github.com/Sarvesh-Sudharshan-Prabhu/Gym-Progress-Tracker.git
@@ -28,13 +30,11 @@ cd Gym-Progress-Tracker
 python main.py
 ```
 
-If your system uses the python3 command instead, use python3 main.py.
+No additional libraries are required.
 
-No external Python packages are required. The workouts.csv file is automatically created when the first workout is saved.
+## Example
 
-### Example
-
-Select option 1 and enter the following:
+Input:
 
 ```text
 Exercise: Bench Press
@@ -43,42 +43,32 @@ Sets: 3
 Reps: 10
 ```
 
-Select option 2 to view the saved workout. Example output:
+Personal records output:
 
 ```text
-===== Workout History =====
-Date: 2026-11-28
 Exercise: Bench Press
-Weight: 50.0 lbs
-Sets: 3
-Reps: 10
----------------------------
+Personal Record: 50.0 lbs
 ```
 
-The actual date depends on when the workout is logged. Select option 3 to exit.
-
 ## Testing
-
-Run the automated tests from the project directory:
 
 ```bash
 python -m unittest test_main -v
 ```
 
-The tests use temporary directories to avoid changing real workout data. They cover valid and invalid input, CSV storage, multiple workouts, missing and empty files, and displaying history.
-
 ## Roadmap
 
-- [x] Create the terminal menu
+- [x] Create interactive menu
 - [x] Collect workout information
-- [x] Save workouts to a CSV file
+- [x] Save workouts to CSV
 - [x] Display workout history
-- [x] Add input validation and error handling
-- [x] Add automated MVP tests and setup documentation
-- [ ] Add personal records tracking on a feature branch (Schedule feature)
-- [ ] Add the final system diagram and demo video
-- [ ] Future: visualize strength progression
+- [x] Add input validation
+- [x] Add MVP tests
+- [ ] Add and merge personal records feature
+- [ ] Create system diagram
+- [ ] Record demo video
+- [ ] Future improvement: progress graphs
 
 ## Demo
 
-Video walkthrough to be added before submission.
+[Video Walkthrough](VIDEO_LINK)
