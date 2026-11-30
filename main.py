@@ -8,6 +8,7 @@ def display_interface():
     print("1. Add a new workout")
     print("2. View workout history")
     print("3. Exit")
+    print("4. View personal records")
 
 def main():
     while (True):
@@ -24,6 +25,10 @@ def main():
         elif choice == "3":
             print("Goodbye!")
             break
+
+        elif choice == "4":
+            view_personal_records()
+
         else:
             print("Invalid choice. Please try again.")
 
@@ -136,6 +141,47 @@ def view_workout_history():
 
     except (OSError, csv.Error, KeyError):
         print("Unable to read workout history.")
+
+def view_personal_records():
+    filename = "workouts.csv"
+    records = {}
+
+    if not os.path.exists(filename):
+        print("No workouts recorded yet.")
+        return
+
+    try:
+        with open(filename, "r", newline="") as file:
+            reader = csv.DictReader(file)
+
+            for workout in reader:
+                exercise = workout["exercise"].strip()
+                weight = float(workout["weight"])
+                key = exercise.lower()
+
+                if not exercise or not math.isfinite(weight) or weight < 0:
+                    continue
+
+                # Keep only the highest weight recorded for each exercise.
+                if key not in records or weight > records[key]["weight"]:
+                    records[key] = {
+                        "exercise": exercise,
+                        "weight": weight
+                    }
+
+        if not records:
+            print("No workouts recorded yet.")
+            return
+
+        print("\n===== Personal Records =====")
+
+        for key in sorted(records):
+            print("Exercise:", records[key]["exercise"])
+            print("Personal Record:", records[key]["weight"], "lbs")
+            print("---------------------------")
+
+    except (OSError, csv.Error, KeyError, ValueError, TypeError, AttributeError, UnicodeError):
+        print("Unable to read personal records.")
 
 if __name__ == "__main__":
     main()
